@@ -35,7 +35,8 @@ python src/turing.py --train 16 --test 8 16 32 64 --steps 6000 --curriculum --de
 
 ## What is not shown
 
-- One task (copy). Sort, reverse and arithmetic are the next tests.
+- One task generalises. Reverse is 0% at every length under the same curriculum, so the
+  mechanism is task-specific until a direction switch is learned.
 - One seed.
 - 64 is 4x the largest training length, not unbounded. Whether the curve keeps climbing is
   an open question.

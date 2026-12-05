@@ -33,3 +33,13 @@ parameters in total.
 - The controller is a GRU, not a block from our stack; nothing here says the tape helps
   language modelling.
 - 64 is 4x the largest training length, not unbounded.
+
+## Negative results, same protocol
+
+| task | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|
+| copy | 100% | 100% | 100% | 82.4% |
+| reverse | 0% | 0% | 0% | 0% |
+
+Reversal needs a direction switch the copy task never requires, and 4000 steps did not learn
+it. The result above is therefore task-specific: what generalised is a scan-and-emit loop.
