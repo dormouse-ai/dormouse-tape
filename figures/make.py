@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 lengths = [8, 16, 32, 64]
-fixed = [100.0, 39.5, 0.0, 0.0]
+fixed = [100.0, 39.5, 0.0, None]
 curriculum = [100.0, 100.0, 100.0, 82.4]
 
 fig, ax = plt.subplots(figsize=(6.4, 3.6))

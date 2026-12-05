@@ -7,11 +7,11 @@ passes over the same tensor.
 
 The tape is differentiable. A head reads with a soft distribution over cells, writes with
 erase/add vectors, and moves by a shift, all borrowed from the Neural Turing Machine
-(Graves et al., 2014). Only the addressing scheme is ours: content addressing with a
-cosine key, plus a hard one-hot option for inference, because a soft read of 512 cells
+(Graves et al., 2014). The addressing here is content addressing with a cosine key, plus a
+hard one-hot option for inference, because a soft read of 256 cells
 costs a matmul per step and a hard read costs a gather.
 
-    python -m dormouse_train.model.tape     # runs the copy-task smoke test on CPU
+    python src/turing.py     # runs the copy-task smoke test on CPU
 """
 
 from __future__ import annotations

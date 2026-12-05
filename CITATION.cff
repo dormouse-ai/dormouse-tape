@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it as below."
+title: "dormouse-tape: a one-layer tape machine that generalises beyond its training length"
+type: software
+authors:
+  - family-names: Dernovski
+    given-names: Arseniy
+repository-code: "https://github.com/dormouse-ai/dormouse-tape"
+url: "https://github.com/dormouse-ai/dormouse-tape"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-05
+abstract: >-
+  A single GRU controller with a 256-cell tape reaches 100% exact match when copying
+  strings at four times its largest training length under a length curriculum, and 0%
+  on reversal under the same curriculum. The generalisation is a scan-and-emit skill,
+  not general tape reasoning.
+keywords:
+  - neural Turing machine
+  - length generalisation
+  - tape
+  - copy task

@@ -25,7 +25,7 @@ A transformer with fixed depth and a fixed window cannot copy a string longer th
 window, at any parameter count: the computation is bounded by construction. A tape removes
 that bound, but neural tape machines have a reputation for training slowly and generalising
 poorly. We report a small, controlled exception. A single GRU controller with a 256-cell
-tape, about 200k parameters in total, trained on a curriculum of copy lengths between four
+tape, about 51k parameters in total, trained on a curriculum of copy lengths between four
 and sixteen, reaches 100\% exact match at lengths 8, 16 and 32 and 82.4\% at length 64. The
 same model trained on length 8 alone reaches 100\%, 39.5\% and 0\%. The curriculum, not the
 architecture, moves the horizon from two times the training length to four. The same
@@ -69,11 +69,11 @@ $4\times$ the largest training length.}
 The curriculum result at 32 is exact, not near-exact. At 64, four times the largest training
 length, more than four of five strings are reproduced perfectly.
 
-\section{A negative result under the same protocol}
+\section{A negative result under the same curriculum}
 
 Reversing the same strings requires the controller to find the separator, then walk the tape
-backwards, a direction switch the copy task never demands. Under the same curriculum and step
-budget, exact match is \textbf{0\% at every length}. The mechanism did not learn to reverse at
+backwards, a direction switch the copy task never demands. Under the same curriculum, exact
+match is \textbf{0\% at every length}. The mechanism did not learn to reverse at
 all, which bounds the claim: the generalisation above belongs to a scan-and-emit procedure,
 not to the tape as a general purpose computer.
 

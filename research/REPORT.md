@@ -24,7 +24,7 @@ window at any parameter count: the computation is bounded. A tape removes the bo
 this is the first measurement on our stack where a one-layer model beats what depth alone
 can do.
 
-It is also the smallest model in the project: one GRU cell, a 256-cell tape, about 200k
+It is also the smallest model in the project: one GRU cell, a 256-cell tape, about 51k
 parameters in total.
 
 ## What is not shown
@@ -33,8 +33,9 @@ parameters in total.
 - The controller is a GRU, not a block from our stack; nothing here says the tape helps
   language modelling.
 - 64 is 4x the largest training length, not unbounded.
+- No comparison against a transformer at matched parameters.
 
-## Negative results, same protocol
+## Negative results, same curriculum
 
 | task | 8 | 16 | 32 | 64 |
 |---|---|---|---|---|
@@ -42,4 +43,15 @@ parameters in total.
 | reverse | 0% | 0% | 0% | 0% |
 
 Reversal needs a direction switch the copy task never requires, and 4000 steps did not learn
-it. The result above is therefore task-specific: what generalised is a scan-and-emit loop.
+it. The result above is therefore task-specific: what generalised is a scan-and-emit loop,
+not a general purpose tape computer.
+
+## Prior art
+
+The tape and heads follow the Neural Turing Machine (Graves et al., 2014, arXiv:1410.5401).
+The differentiability, soft read and write are from that line of work; this report is a small
+reproduction on a copy task, not a new architecture.
+
+## Reproduction
+
+`python src/turing.py --train 16 --test 8 16 32 64 --steps 6000 --curriculum --device cpu`
